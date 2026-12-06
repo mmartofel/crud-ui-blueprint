@@ -15,10 +15,15 @@ section to the version and date and tags the commit `v<version>`.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-06
+
+Dependency updates and security fixes (`npm audit` is clean again). No migration needed.
+
 ### Changed
-- Dependency updates (Renovate #18, #26, #27, #28): `react-router` 8.5.3, `@types/react` 19.3.3, `tailwindcss` and
-  `@tailwindcss/vite` 4.3.5, `@tanstack/react-query` 5.108.6, `@playwright/test` 1.65.2 (and the CircleCI gallery
-  image `playwright:v1.65.2-noble`), `@axe-core/playwright` 4.14.1. The screenshot baselines are unchanged.
+- Dependency updates (Renovate #18, #25, #26, #27, #28): `react-router` 8.5.3, `@types/react` 19.3.3, `tailwindcss`
+  and `@tailwindcss/vite` 4.3.5, `@tanstack/react-query` 5.108.6, `@playwright/test` 1.65.2 (and the CircleCI gallery
+  image `playwright:v1.65.2-noble`), `@axe-core/playwright` 4.14.1, `@testing-library/user-event` 14.6.13. The
+  screenshot baselines are unchanged.
 
 ### Security
 - `npm audit` is clean again: `react-router` 8.5.3 (high: GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj) and, in the
@@ -368,7 +373,8 @@ The blueprint before the modern look (also tagged `stable-1.0`): manifest-driven
 and English, the `crud-ui-init` and `crud-resource` skills and the API kickstart. Projects created before versioning
 record this version.
 
-[Unreleased]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.0.4...v2.1.0
 [2.0.4]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.0.2...v2.0.3
