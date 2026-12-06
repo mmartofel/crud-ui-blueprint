@@ -15,6 +15,16 @@ section to the version and date and tags the commit `v<version>`.
 
 ## [Unreleased]
 
+### Changed
+- Dependency updates (Renovate #18, #26, #27, #28): `react-router` 8.5.3, `@types/react` 19.3.3, `tailwindcss` and
+  `@tailwindcss/vite` 4.3.5, `@tanstack/react-query` 5.108.6, `@playwright/test` 1.65.2 (and the CircleCI gallery
+  image `playwright:v1.65.2-noble`), `@axe-core/playwright` 4.14.1. The screenshot baselines are unchanged.
+
+### Security
+- `npm audit` is clean again: `react-router` 8.5.3 (high: GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj) and, in the
+  lockfile only, `cross-spawn` 7.1.2 (critical: Windows command injection) and the `minimatch` chain through
+  `eslint`, `typescript-eslint` and `shadcn` (moderate).
+
 ### Fixed
 - The `crud-resource` eval `contract-change-new-field` takes the persons entry from the reference example: the
   fixture manifest's keys carry the `fx` prefix since 2.1.0. The skill now names the out-of-scope tags from the
