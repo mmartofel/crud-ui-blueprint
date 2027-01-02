@@ -84,10 +84,13 @@ test.describe('persons as writer', () => {
 
     // Delete with a confirmation that names the person; cancelling returns focus to the Delete button.
     await page.getByRole('button', { name: 'Delete' }).click()
+    const dialog = page.getByRole('alertdialog', { name: `Delete Anne ${lastName}?` })
+    await expect(dialog).toBeVisible()
     await page.keyboard.press('Escape')
+    // While it fades out, the dialog's own Delete button matches too.
+    await expect(dialog).toBeHidden()
     await expect(page.getByRole('button', { name: 'Delete' })).toBeFocused()
     await page.getByRole('button', { name: 'Delete' }).click()
-    const dialog = page.getByRole('alertdialog', { name: `Delete Anne ${lastName}?` })
     await expectAccessible(page, '[role=alertdialog]')
     // The list must never draw the deleted person, not even on its first render from the cache.
     await page.evaluate((name) => {

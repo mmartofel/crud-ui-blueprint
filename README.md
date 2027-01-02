@@ -305,7 +305,8 @@ CircleCI (`.circleci/config.yml`) runs on every push: job `build` (`npm audit --
 unit tests, build, `contract:check`), job `gallery` (the gallery's functional, axe and screenshot tests in the Playwright image; a
 failed run keeps the report and diffs as artifacts) and job `image` (builds the production image, no push). Enable the project once on circleci.com for a repository
 created from the template. E2E tests against the app need a running API and OIDC provider, so they run locally
-(`npm run e2e`) before a UI change is pushed.
+(`npm run e2e`) before a UI change is pushed. The reference resources' specs run locally too, before each blueprint
+release (`npm run reference:check`, [docs/UPGRADE.md](docs/UPGRADE.md) "For blueprint maintainers").
 
 Dependency updates come from [Renovate](https://docs.renovatebot.com/) (`renovate.json`; install the Renovate GitHub
 app once for the repository): weekly on Monday morning, grouped (react, tanstack, vite and vitest, eslint,

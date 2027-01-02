@@ -37,6 +37,7 @@ skill.
 | `npm run e2e` | Playwright tests (needs the API stack running; `--project=gallery` needs nothing: gallery + axe) |
 | `npm run test:visual` | Gallery screenshot tests in the Playwright Docker image (docker or podman) |
 | `npm run test:visual:update` | Regenerate the screenshot baselines in that image; review the diff before committing |
+| `npm run reference:check` | Blueprint only: build the `persons` and `tasks` examples in a temporary copy and run their e2e specs (needs the Person API stack) |
 | `npm run contract:pull` | Copy the OpenAPI contract from `CONTRACT_SOURCE` (`.env.local`) into `contract/openapi.json` |
 | `npm run api:generate` | Regenerate `src/api/generated/` from `contract/openapi.json` |
 | `docker build -t <image> .` | Production image (podman works too); runtime variables in README "Deploy" |
@@ -78,6 +79,7 @@ docs/UPGRADE.md              # how a project takes over a newer blueprint releas
 CHANGELOG.md                 # blueprint releases (Keep a Changelog, SemVer); deleted in a project by crud-ui-init
 .blueprint-version           # projects only: the blueprint release the project is on (absent in the blueprint)
 scripts/blueprint-upgrade.sh # applies the blueprint diff between two releases; run by the blueprint-upgrade skill
+scripts/reference-check.mjs  # blueprint only: runs the reference resources' specs against the Person API before a release
 renovate.json                # Renovate: grouped weekly dependency updates, automerge of dev dependency patches
 .claude/skills/crud-ui-init/   # skill: set up a new project (config, contract, manifest draft, all resources)
 .claude/skills/crud-resource/  # skill: add or update a resource; references/wiring.md is the file-by-file guide,

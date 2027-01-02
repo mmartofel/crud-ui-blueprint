@@ -194,6 +194,7 @@ Everything else is generic and driven by the manifest. These are the only person
 | V | `openAs` timed out on the banner under the full parallel suite: `waitForURL` passes before the redirect to the provider starts, so 5 s had to cover the OIDC round trip | 15 s for that wait; the desktop and mobile projects get 10 s per assertion and 60 s per test |
 | V | axe failed `color-contrast` on the delete dialog in every serial run: it ran while the dialog faded in | `expectAccessible` waits for finite animations first |
 | V | Deleting from a detail page fetched the deleted record again (404 in the console): the cache update removed the query of the still-mounted page | `ResourceDetail` drops the resource's cached lists before it navigates (the list reads its cache while rendering, so a later removal let the deleted record flash), and calls `onDeleted` once the page has unmounted (the navigate promise resolves before the new route renders); the persons spec watches the list for the deleted record |
+| V | Nothing in the blueprint ran the reference specs, so their races reached a release (#4) | `npm run reference:check` builds `persons` and `tasks` in a temporary copy and runs their specs before each release; its first run found one more race (a "Delete" locator that also matched the button of the dialog fading out) |
 
 `tasks/lessons.md` has no entries: there were no user corrections. The decisions the user made are in the table
 above and in the git log.
@@ -211,10 +212,8 @@ Known gaps, left as is:
     locator matched the task "Renew the office lease" as a "New" link whenever the tasks list loaded first; the
     locators are exact now).
 - **Open from the 1.1.0 Validation (person-ui-v2, #3):**
-  - console error "flushSync was called from inside a lifecycle method" when a checkbox is clicked while a picker's
-    popover (relation or country) is open or closing: the task form's Done after Assignee, and `/__gallery#form`.
-    Radix: the popover's DismissableLayer waits for the next click (`deferPointerDownOutside`) and the Checkbox's
-    hidden input dispatches a click from an effect. Behaviour is correct; report upstream to Radix;
+  - ~~console error "flushSync was called from inside a lifecycle method" when a checkbox is clicked while a picker's
+    popover is open~~: fixed by `radix-ui` 1.10.1; `gallery.spec.ts` covers the interaction;
   - tasks: the `done` filter is labelled "State" ("Stan") while the column is "Done": kept, since the filter's options
     are Open/Done.
 - **Open from the D3 (resource screens) review:**

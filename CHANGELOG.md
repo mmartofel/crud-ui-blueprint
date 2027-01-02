@@ -15,6 +15,17 @@ section to the version and date and tags the commit `v<version>`.
 
 ## [Unreleased]
 
+### Added
+- `npm run reference:check` (`scripts/reference-check.mjs`, blueprint only): builds the `persons` and `tasks` reference
+  resources in a temporary copy and runs their e2e specs against the Person API. It is part of the release steps in
+  `docs/UPGRADE.md` (#4).
+
+### Fixed
+- The console error "flushSync was called from inside a lifecycle method" when a checkbox was clicked while a picker's
+  popover was open: `radix-ui` 1.10.1, with a gallery test (#4).
+- Reference spec `persons.spec.ts`: after a cancelled delete it waits for the dialog to close before it looks for the
+  Delete button, which the closing dialog also has.
+
 ## [2.1.2] - 2027-01-02
 
 Dependency updates and security fixes (`npm audit` is clean again). No migration needed.

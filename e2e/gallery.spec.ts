@@ -28,6 +28,25 @@ test('the person form shows field errors from the API, then the stale-version di
   await expect(dialog).toBeHidden()
 })
 
+// Radix logged "flushSync was called from inside a lifecycle method" here before radix-ui 1.10.1 (#4).
+test('a checkbox clicked while a relation picker is open is checked without console errors', async ({ page }) => {
+  const errors = await openGallery(page)
+  const form = page.locator('#form')
+  // Located before the popover opens: it hides the rest of the page from role queries.
+  const done = form.getByRole('checkbox', { name: 'Done', includeHidden: true })
+  await expect(done).not.toBeChecked()
+
+  await form.getByRole('combobox', { name: 'Assignee' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  // A plain mouse click, as a user does: the open popover's layer handles the pointer first.
+  const box = (await done.boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(done).toBeChecked()
+  expect(errors).toEqual([])
+})
+
 test('the reader sees no write actions', async ({ page }) => {
   await openGallery(page)
   const detail = page.locator('#detail')
@@ -156,7 +175,10 @@ test('the footer stays in view while the page scrolls; on mobile the form action
   expect(saveBox!.y + saveBox!.height).toBeLessThanOrEqual(footerBox!.y)
 
   await footer.getByRole('button', { name: /^API status: / }).click()
-  const details = await page.getByRole('dialog', { name: 'API status' }).boundingBox()
+  const popover = page.getByRole('dialog', { name: 'API status' })
+  // Measured at rest: the edges move by a fraction of a pixel while it zooms in.
+  await popover.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+  const details = await popover.boundingBox()
   expect(details!.x).toBeGreaterThanOrEqual(16)
   expect(details!.x + details!.width).toBeLessThanOrEqual(375 - 16)
 })
