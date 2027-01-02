@@ -61,3 +61,12 @@ A project made before v1.0.0 (the blueprint at tag `stable-1.0`) has no `.bluepr
 Every change to `.claude/`, `docs/API-*.md` or generic code gets a line under `[Unreleased]` in `CHANGELOG.md`,
 with a "Migration" line when a project must act. A release renames `[Unreleased]` to `[x.y.z] - <date>`, adds the
 compare link, and tags the commit `vx.y.z`. Projects only see tagged releases.
+
+Before each release:
+1. CI is green on `main`, and `npm run e2e` passes against the Person API stack (`spring-person-api-claude`).
+2. `npm run reference:check` passes against the same stack. It builds the `persons` and `tasks` examples of the
+   `crud-resource` skill in a temporary copy, then runs typecheck, the unit tests and both reference specs there
+   (about 2 minutes; stop the dev server first). Arguments go to Playwright, e.g. `-- --project=desktop`. After a
+   failure the copy is kept and its path printed: fix the example or the generic code in the blueprint, not the copy.
+3. When `orders` or the generic code for command resources changed: run `orders.spec.ts` in `order-management-ui`
+   against the Order Management API. The script leaves `orders` out, because it needs that API and five more resources.
