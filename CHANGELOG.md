@@ -15,6 +15,11 @@ section to the version and date and tags the commit `v<version>`.
 
 ## [Unreleased]
 
+## [2.1.3] - 2027-01-02
+
+The reference resources are checked against a live API before each release, and a Radix console error is fixed. No
+migration needed.
+
 ### Added
 - `npm run reference:check` (`scripts/reference-check.mjs`, blueprint only): builds the `persons` and `tasks` reference
   resources in a temporary copy and runs their e2e specs against the Person API. It is part of the release steps in
@@ -400,7 +405,8 @@ The blueprint before the modern look (also tagged `stable-1.0`): manifest-driven
 and English, the `crud-ui-init` and `crud-resource` skills and the API kickstart. Projects created before versioning
 record this version.
 
-[Unreleased]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/mmartofel/crud-ui-blueprint/compare/v2.0.4...v2.1.0
