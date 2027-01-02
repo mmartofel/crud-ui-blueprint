@@ -15,6 +15,18 @@ section to the version and date and tags the commit `v<version>`.
 
 ## [Unreleased]
 
+### Changed
+- Dependency updates (Renovate #30, #31, #32, #33, #35, #36, #37, #38): `@fontsource-variable/inter` 5.3.2,
+  `@tanstack/react-query` 5.109.0, `@tanstack/react-table` 9.3.8, `shadcn` 4.24.2, `react-router` 8.5.5, `@types/react`
+  19.3.4, `i18next` 26.7.2, `@testing-library/user-event` 14.6.15, `@playwright/test` 1.66.1 (and the CircleCI gallery
+  image `playwright:v1.66.1-noble`).
+
+### Security
+- `npm audit` is clean again. In the lockfile only: `vite` 8.4.6 (critical: GHSA-p4f5-76q4-ffq7, a dev server exposed
+  to the network), `parse5` 8.1.1 (high: GHSA-wp8c-jm64-5g84) and moderate findings in `minimatch` and `semver`.
+- `package.json` `overrides` gives `orval` `js-yaml` ^4.3.3 (high: GHSA-2xrw-5p2q-h55j), because `orval` (up to 8.57.0)
+  pins the vulnerable 4.3.2. Remove the override once `orval` depends on a fixed version.
+
 ## [2.1.1] - 2026-12-06
 
 Dependency updates and security fixes (`npm audit` is clean again). No migration needed.
